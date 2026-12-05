@@ -1,6 +1,6 @@
 # B❤️M Video Editor Android APK
 
-The Android app wraps the web editor in a WebView and keeps the editor files bundled on-device. Media import uses the Android file picker.
+The Android app opens in landscape, wraps the web editor in a WebView, and keeps the editor files bundled on-device. Media import uses the Android file picker.
 
 ## Download the APK
 
