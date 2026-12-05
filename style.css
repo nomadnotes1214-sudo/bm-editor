@@ -194,3 +194,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .preloader-image{inset:auto;top:12%;left:4.7%;width:92%;height:81.3%;object-fit:cover;border-radius:8px}
 .preloader::after{inset:12% 3.3% 6.7% 4.7%;border:2px solid transparent;border-radius:8px;background:linear-gradient(180deg,rgba(9,11,18,.38),rgba(9,11,18,.76)) padding-box,linear-gradient(120deg,#42d9d0 0%,#42d9d0 58%,#8b5cf6 100%) border-box}
+
+@media(max-width:760px) and (orientation:portrait){
+  .workspace:not([data-mobile-tab="editor"]) .preview-wrap{flex:0 0 230px;align-items:center}
+  .workspace:not([data-mobile-tab="editor"]) #previewStage{width:auto!important;height:210px!important;max-width:100%;max-height:210px}
+  .workspace:not([data-mobile-tab="editor"]) .timeline-head{margin-top:auto}
+  .workspace:not([data-mobile-tab="editor"]) .mobile-section,
+  .workspace[data-mobile-tab="inspector"]>.inspector{inset:36% 6px 6px}
+}
+
+@media(max-width:760px) and (max-height:650px) and (orientation:portrait){
+  .workspace:not([data-mobile-tab="editor"]) .preview-wrap{flex-basis:170px}
+  .workspace:not([data-mobile-tab="editor"]) #previewStage{height:150px!important;max-height:150px}
+  .workspace:not([data-mobile-tab="editor"]) .mobile-section,
+  .workspace[data-mobile-tab="inspector"]>.inspector{top:42%}
+}
+
+@media(max-height:500px) and (orientation:landscape){
+  .workspace .editor .preview-wrap,
+  .workspace .editor .transport{width:50%;align-self:flex-start}
+  .workspace .mobile-section,
+  .workspace[data-mobile-tab="inspector"]>.inspector{inset:6px 6px 90px 50%}
+}
