@@ -37,6 +37,7 @@
           <p class="muted">Import videos, photos and audio</p>
           <label class="import-btn" for="mediaInput">＋ Import media</label>
           <input id="mediaInput" type="file" accept="video/*,image/*,audio/*" multiple hidden>
+          <input id="audioInput" type="file" accept="audio/*" multiple hidden>
           <div id="mediaList" class="media-list"><div class="empty">Your imported files will appear here.</div></div>
         </div>
         <div class="mobile-section" data-mobile-section="tools">
@@ -118,6 +119,18 @@
             </div>
           </details>
         </div>
+        <div class="radial-tools" aria-label="Quick editing controls">
+          <div class="radial-menu">
+            <button type="button" class="radial-button radial-media" data-radial-action="media"><span>▣</span><small>Media</small></button>
+            <button type="button" class="radial-button radial-layer" data-radial-action="layer"><span>◈</span><small>Layer</small></button>
+            <button type="button" class="radial-button radial-audio" data-radial-action="audio"><span>♫</span><small>Audio</small></button>
+            <button type="button" class="radial-button radial-record" data-radial-action="record"><span>♩</span><small>REC</small></button>
+            <button type="button" class="radial-button radial-center" data-radial-action="layer" aria-label="Add layer">✿</button>
+          </div>
+          <button type="button" class="radial-float radial-share" data-radial-action="export" aria-label="Export project" title="Export">⇧</button>
+          <button type="button" class="radial-float radial-store" data-radial-action="captions" aria-label="Text and effects" title="Text and effects">▤</button>
+          <button type="button" class="radial-float radial-play" data-radial-action="play" aria-label="Play preview" title="Play">▶</button>
+        </div>
 
         <div class="timeline-head">
           <div><b>Timeline</b><small>Space play · S split · Del delete · Ctrl+Z undo</small></div>
@@ -147,6 +160,14 @@
       <button type="button" data-mobile-tab="captions" aria-pressed="false"><span>≡</span>Text</button>
       <button type="button" data-mobile-tab="watermark" aria-pressed="false"><span>◇</span>Mark</button>
       <button type="button" data-mobile-tab="inspector" aria-pressed="false"><span>⚙</span>Adjust</button>
+    </nav>
+    <nav class="mobile-landscape-rail" aria-label="Quick editor toolbar">
+      <button type="button" data-landscape-action="back" aria-label="Back to preview" title="Back to preview"><span>‹</span></button>
+      <button type="button" data-landscape-action="undo" aria-label="Undo" title="Undo"><span>↶</span></button>
+      <button type="button" data-landscape-action="redo" aria-label="Redo" title="Redo"><span>↷</span></button>
+      <button type="button" data-landscape-action="frame" aria-label="Frame size" title="Frame size"><span>▣</span></button>
+      <button type="button" data-landscape-action="adjust" aria-label="Adjust clip" title="Adjust clip"><span>⚙</span></button>
+      <button type="button" data-landscape-action="delete" aria-label="Delete selected clip" title="Delete selected clip"><span>⇥</span></button>
     </nav>
     <footer>Made with ❤️ by <b>SMR Nagar</b> <span>Local browser editor · Your files stay on your device</span></footer>
   </main>

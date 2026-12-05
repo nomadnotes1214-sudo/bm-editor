@@ -71,6 +71,7 @@
 
   function fitPreviewStage() {
     const wrapper = previewStage.parentElement;
+    if (wrapper.clientWidth < 40 || wrapper.clientHeight < 40) return;
     const style = getComputedStyle(wrapper);
     const maxWidth = Math.max(1, wrapper.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
     const maxHeight = Math.max(1, Math.min(430, wrapper.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)));
@@ -101,9 +102,11 @@
     };
     setCanvasDimensions(state.canvasSize.width, state.canvasSize.height, false);
     window.addEventListener('resize', fitPreviewStage);
+    window.addEventListener('load', fitPreviewStage, { once: true });
     if ('ResizeObserver' in window) {
       new ResizeObserver(fitPreviewStage).observe(previewStage.parentElement);
     }
+    requestAnimationFrame(() => requestAnimationFrame(fitPreviewStage));
   }
 
   function snapshot() {

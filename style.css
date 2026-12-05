@@ -218,3 +218,51 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .workspace .mobile-section,
   .workspace[data-mobile-tab="inspector"]>.inspector{inset:6px auto 32% 6px;width:31%}
 }
+
+.radial-tools,.mobile-landscape-rail{display:none}
+@media(max-height:650px) and (orientation:landscape), (orientation:landscape) and (pointer:coarse){
+  .mobile-tabs{display:none}
+  .mobile-landscape-rail{position:absolute;top:52px;right:auto;bottom:0;left:0;z-index:8;width:58px;display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;padding:4px;border-right:1px solid var(--line);background:#0d1019}
+  .mobile-landscape-rail button{flex:1;min-height:40px;max-height:78px;padding:0;border:1px solid #222735;border-radius:4px;background:#393e48;color:#e3e5e9;font-size:23px;touch-action:manipulation}
+  .mobile-landscape-rail button:disabled{opacity:.42}
+  .workspace>.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,34%);grid-template-rows:minmax(0,1fr) auto auto auto auto;column-gap:8px;row-gap:0;padding:8px}
+  .workspace[data-mobile-tab="editor"]>.editor{display:grid}
+  .workspace .editor .preview-heading{display:none}
+  .workspace .editor .preview-wrap{grid-column:1;grid-row:1;width:auto;margin:0;min-height:0;min-width:0;padding:4px 2px;align-self:stretch}
+  .workspace .editor .preview-stage{max-width:100%;max-height:100%}
+  .workspace .editor .transport{grid-column:1;grid-row:2;width:auto;margin:0;align-self:center;justify-content:flex-start;padding:3px 0;min-width:0}
+  .workspace .editor .transport label{margin-left:auto}
+  .radial-tools{grid-column:2;grid-row:1/3;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+  .radial-menu{position:relative;isolation:isolate;width:min(100%,260px,calc(100vh - 220px));width:min(100%,260px,calc(100dvh - 220px));aspect-ratio:1;border:4px solid #141519;border-radius:50%;background:#383c46;box-shadow:0 8px 18px rgba(0,0,0,.42);display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));overflow:hidden}
+  .radial-menu:before,.radial-menu:after{content:"";position:absolute;z-index:0;top:10%;bottom:10%;left:calc(50% - 1px);width:2px;background:#17191e;pointer-events:none}
+  .radial-menu:before{transform:rotate(45deg)}
+  .radial-menu:after{transform:rotate(-45deg)}
+  .radial-button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:0;padding:2px;border:0;border-radius:50%;background:transparent;color:#e3e5e9;font-size:clamp(9px,1.15vw,13px);line-height:1.05;touch-action:manipulation}
+  .radial-button span{font-size:clamp(17px,2vw,24px);line-height:1}
+  .radial-button small{font-size:inherit}
+  .radial-button:hover{background:rgba(255,255,255,.07);transform:none}
+  .radial-media{grid-area:1/2}
+  .radial-layer{grid-area:2/1}
+  .radial-audio{grid-area:2/3}
+  .radial-record{grid-area:3/2}
+  .radial-button.radial-center{grid-area:2/2;justify-self:center;align-self:center;width:78%;height:78%;border:4px solid #18191c;background:#d45d57;color:white;font-size:clamp(22px,3vw,34px);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .radial-float{position:absolute;z-index:2;width:38px;height:38px;display:grid;place-items:center;padding:0;border:2px solid #101216;border-radius:50%;background:#393e49;color:#f3f4f6;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.35);touch-action:manipulation}
+  .radial-float:hover{transform:none;background:#505662}
+  .radial-share{top:0;right:0}
+  .radial-store{bottom:0;left:0}
+  .radial-play{right:0;bottom:0}
+  .workspace .mobile-section,.workspace[data-mobile-tab="inspector"]>.inspector{inset:6px 6px 32% auto;width:34%}
+  .workspace .editor .timeline-head{grid-column:1/-1;grid-row:3;margin:0;padding:4px 0 2px}
+  .workspace .editor .ruler{grid-column:1/-1;grid-row:4;padding-left:44px}
+  .workspace .editor #timeline{grid-column:1/-1;grid-row:5;min-width:0}
+}
+@media(max-height:650px) and (orientation:landscape){
+  .workspace .editor .timeline-head{height:20px}
+  .workspace .editor .timeline-actions button{height:18px;padding:0 4px}
+  .workspace .editor .ruler{height:10px;padding-top:0;padding-bottom:0}
+  .workspace .editor #videoTrack{height:18px}
+  .workspace .editor .secondary-track{height:15px}
+  .workspace .editor .track-label{padding-top:2px}
+  .workspace .editor .transport{padding:0}
+  .workspace .editor .transport button{width:26px;height:24px}
+}

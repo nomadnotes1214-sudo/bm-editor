@@ -9,16 +9,20 @@ function safeName(name){return name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 
 window.addEventListener('load',()=>setTimeout(()=>$('preloader').classList.add('hide'),1500));
 
-$('mediaInput').addEventListener('change',e=>{
-  [...e.target.files].forEach(file=>{
+function importMediaFiles(files){
+  [...files].forEach(file=>{
     const item={id:crypto.randomUUID(),file,url:URL.createObjectURL(file),type:file.type.startsWith('video')?'video':file.type.startsWith('image')?'image':'audio',name:file.name,duration:0};
     state.media.push(item);
     if(item.type==='video'&&state.clips.length===0&&typeof window.previewUploadedMedia==='function')window.previewUploadedMedia(item);
     if(item.type==='video'){const probe=document.createElement('video');probe.preload='metadata';probe.src=item.url;probe.onloadedmetadata=()=>{item.duration=probe.duration;renderMedia()}}
     if(item.type==='audio'){const probe=new Audio();probe.src=item.url;probe.onloadedmetadata=()=>{item.duration=probe.duration;renderMedia()}}
   });
-  renderMedia();e.target.value='';
-});
+  renderMedia();
+}
+[$('mediaInput'),$('audioInput')].forEach(input=>input.addEventListener('change',e=>{
+  importMediaFiles(e.target.files);
+  e.target.value='';
+}));
 function renderMedia(){
   const list=$('mediaList');
   if(!state.media.length){list.innerHTML='<div class="empty">Your imported files will appear here.</div>';return}
@@ -89,16 +93,36 @@ $('exportBtn').onclick=()=>{
 renderMedia();renderTimeline();
 
 const mobileWorkspace=document.querySelector('.workspace');
-document.querySelectorAll('.mobile-tabs [data-mobile-tab]').forEach(button=>{
-  button.onclick=()=>{
-    mobileWorkspace.dataset.mobileTab=button.dataset.mobileTab;
-    document.querySelectorAll('.mobile-tabs [data-mobile-tab]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));
-    const section=document.querySelector(`[data-mobile-section="${button.dataset.mobileTab}"]`);
-    if(section)section.scrollTop=0;
-    if(button.dataset.mobileTab==='inspector')$('inspectorContent').scrollTop=0;
-  };
-});
-const landscapeEditorLayout=window.matchMedia('(orientation:landscape) and (pointer:coarse), (max-height:650px) and (orientation:landscape)').matches;
-const initialMobileTab=landscapeEditorLayout?'inspector':'editor';
-mobileWorkspace.dataset.mobileTab=initialMobileTab;
-document.querySelectorAll('.mobile-tabs [data-mobile-tab]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.mobileTab===initialMobileTab)));
+const mobileTabButtons=document.querySelectorAll('.mobile-tabs [data-mobile-tab]');
+function activateMobileTab(tabName){
+  mobileWorkspace.dataset.mobileTab=tabName;
+  mobileTabButtons.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.mobileTab===tabName)));
+  const section=document.querySelector(`[data-mobile-section="${tabName}"]`);
+  if(section)section.scrollTop=0;
+  if(tabName==='inspector')$('inspectorContent').scrollTop=0;
+}
+mobileTabButtons.forEach(button=>button.onclick=()=>activateMobileTab(button.dataset.mobileTab));
+activateMobileTab('editor');
+
+document.querySelectorAll('[data-radial-action]').forEach(button=>button.addEventListener('click',()=>{
+  switch(button.dataset.radialAction){
+    case 'media':activateMobileTab('media');break;
+    case 'layer':activateMobileTab('tools');break;
+    case 'audio':activateMobileTab('media');$('audioInput').click();break;
+    case 'record':toast('Microphone recording is not available in this app yet. Use Audio to add a voice-over.');break;
+    case 'captions':activateMobileTab('captions');break;
+    case 'export':$('exportBtn').click();break;
+    case 'play':$('playBtn').click();break;
+  }
+}));
+
+document.querySelectorAll('[data-landscape-action]').forEach(button=>button.addEventListener('click',()=>{
+  switch(button.dataset.landscapeAction){
+    case 'back':activateMobileTab('editor');break;
+    case 'undo':$('undoBtn').click();break;
+    case 'redo':$('redoBtn').click();break;
+    case 'frame':$('canvasSizeControls').open=!$('canvasSizeControls').open;break;
+    case 'adjust':activateMobileTab('inspector');break;
+    case 'delete':$('deleteBtn').click();break;
+  }
+}));
