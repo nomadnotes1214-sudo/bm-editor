@@ -98,4 +98,7 @@ document.querySelectorAll('.mobile-tabs [data-mobile-tab]').forEach(button=>{
     if(button.dataset.mobileTab==='inspector')$('inspectorContent').scrollTop=0;
   };
 });
-mobileWorkspace.dataset.mobileTab='editor';
+const landscapeEditorLayout=window.matchMedia('(orientation:landscape) and (pointer:coarse), (max-height:650px) and (orientation:landscape)').matches;
+const initialMobileTab=landscapeEditorLayout?'inspector':'editor';
+mobileWorkspace.dataset.mobileTab=initialMobileTab;
+document.querySelectorAll('.mobile-tabs [data-mobile-tab]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.mobileTab===initialMobileTab)));

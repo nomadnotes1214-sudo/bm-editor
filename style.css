@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mobile-label{display:none}
 .orientation-hint{display:none}
 
-@media(max-width:760px), (max-height:650px) and (orientation:landscape){
+@media(max-width:760px), (max-height:650px) and (orientation:landscape), (orientation:landscape) and (pointer:coarse){
   html,body{height:100%;overflow:hidden}
   body{overscroll-behavior:none}
   .app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -134,7 +134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .toast{bottom:68px;max-width:calc(100vw - 24px);text-align:center}
 }
 
-@media(max-height:650px) and (orientation:landscape){
+@media(max-height:650px) and (orientation:landscape), (orientation:landscape) and (pointer:coarse){
   .app{position:relative}
   .workspace{width:calc(100% - 58px);margin-left:58px}
   .mobile-tabs{position:absolute;top:52px;right:auto;bottom:0;left:0;width:58px;height:auto;display:flex;flex-direction:column;justify-content:space-evenly;flex:0 0 auto;gap:3px;padding:4px;border-top:0;border-right:1px solid var(--line);background:#0d1019}
@@ -210,7 +210,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .workspace[data-mobile-tab="inspector"]>.inspector{top:42%}
 }
 
-@media(max-height:650px) and (orientation:landscape){
+@media(max-height:650px) and (orientation:landscape), (orientation:landscape) and (pointer:coarse){
   .workspace .editor .preview-heading,
   .workspace .editor .preview-wrap,
   .workspace .editor .transport{width:69%;margin-left:31%;align-self:flex-start}
