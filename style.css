@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mobile-label{display:none}
 .orientation-hint{display:none}
 
-@media(max-width:760px), (max-height:500px) and (orientation:landscape){
+@media(max-width:760px), (max-height:650px) and (orientation:landscape){
   html,body{height:100%;overflow:hidden}
   body{overscroll-behavior:none}
   .app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -134,7 +134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .toast{bottom:68px;max-width:calc(100vw - 24px);text-align:center}
 }
 
-@media(max-height:500px) and (orientation:landscape){
+@media(max-height:650px) and (orientation:landscape){
   .app{position:relative}
   .workspace{width:calc(100% - 58px);margin-left:58px}
   .mobile-tabs{position:absolute;top:52px;right:auto;bottom:0;left:0;width:58px;height:auto;display:flex;flex-direction:column;justify-content:space-evenly;flex:0 0 auto;gap:3px;padding:4px;border-top:0;border-right:1px solid var(--line);background:#0d1019}
@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .canvas-sizing summary{padding:6px 7px;font-size:10px}
   .canvas-size-popover{width:min(230px,calc(100vw - 90px))}
 }
-@media(max-height:500px) and (orientation:landscape){
+@media(max-height:650px) and (orientation:landscape){
   .canvas-size-popover{top:auto;bottom:calc(100% + 6px)}
   .transport{gap:4px;padding:2px 0}
   .transport button{width:28px;height:26px}
@@ -210,9 +210,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .workspace[data-mobile-tab="inspector"]>.inspector{top:42%}
 }
 
-@media(max-height:500px) and (orientation:landscape){
+@media(max-height:650px) and (orientation:landscape){
+  .workspace .editor .preview-heading,
   .workspace .editor .preview-wrap,
-  .workspace .editor .transport{width:50%;align-self:flex-start}
+  .workspace .editor .transport{width:69%;margin-left:31%;align-self:flex-start}
+  .workspace .editor .preview-wrap{min-width:0}
   .workspace .mobile-section,
-  .workspace[data-mobile-tab="inspector"]>.inspector{inset:6px 6px 90px 50%}
+  .workspace[data-mobile-tab="inspector"]>.inspector{inset:6px auto 32% 6px;width:31%}
 }

@@ -28,7 +28,7 @@
     script: '"Brush Script MT", cursive'
   };
   function defaultCanvasSize() {
-    const preset = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-height:500px) and (orientation:landscape)').matches
+    const preset = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-height:650px) and (orientation:landscape)').matches
       ? canvasPresets['9/16'] : canvasPresets['16/9'];
     return { ...preset };
   }
@@ -1026,7 +1026,7 @@
 
   function openTitleStyles() {
     showTitleEditor();
-    if (window.matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)').matches) {
+    if (window.matchMedia('(max-width:760px), (max-height:650px) and (orientation:landscape)').matches) {
       document.querySelector('.mobile-tabs [data-mobile-tab="inspector"]').click();
     }
   }
