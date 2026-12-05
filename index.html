@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>B❤️M Video Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="script.js">
+</head>
+<body>
+  <div id="preloader" class="preloader">
+    <img class="preloader-image" src="assets/preloader-mountain.jpg" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="loader-mark">B<span>❤️</span>M</div>
+    <div class="loader-line"><i></i></div>
+    <p>SMR Nagar</p>
+    <small>VIDEO EDITOR</small>
+  </div>
+
+  <main class="app" id="app">
+    <header class="topbar">
+      <div class="brand">B<span>❤️</span>M <small>VIDEO EDITOR</small></div>
+      <div class="top-actions">
+        <button id="undoBtn" class="ghost" title="Undo (Ctrl+Z)" disabled><span class="desktop-label">↶ Undo</span><span class="mobile-label">↶</span></button>
+        <button id="redoBtn" class="ghost" title="Redo (Ctrl+Shift+Z)" disabled><span class="desktop-label">↷ Redo</span><span class="mobile-label">↷</span></button>
+        <button id="saveProjectBtn" class="ghost"><span class="desktop-label">Save project</span><span class="mobile-label">Save</span></button>
+        <button id="loadProjectBtn" class="ghost"><span class="desktop-label">Load project</span><span class="mobile-label">Load</span></button>
+        <button id="newProjectBtn" class="ghost"><span class="desktop-label">New project</span><span class="mobile-label">New</span></button>
+        <button id="exportBtn" class="primary"><span class="desktop-label">Export video</span><span class="mobile-label">Export</span></button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="side-panel">
+        <div class="mobile-section" data-mobile-section="media">
+          <h2>Media</h2>
+          <p class="muted">Import videos, photos and audio</p>
+          <label class="import-btn" for="mediaInput">＋ Import media</label>
+          <input id="mediaInput" type="file" accept="video/*,image/*,audio/*" multiple hidden>
+          <div id="mediaList" class="media-list"><div class="empty">Your imported files will appear here.</div></div>
+        </div>
+        <div class="mobile-section" data-mobile-section="tools">
+          <div class="tool-group">
+            <h3>Quick tools</h3>
+            <button data-tool="text">＋ Add text</button>
+            <button data-tool="audio">♫ Add audio</button>
+            <button data-tool="overlay">▧ Add overlay</button>
+          </div>
+        </div>
+        <div class="mobile-section" data-mobile-section="captions">
+          <div class="tool-group caption-tools">
+            <h3>Captions</h3>
+            <label for="captionText">Caption text</label>
+            <textarea id="captionText" rows="2" placeholder="Type a subtitle"></textarea>
+            <div class="caption-times">
+              <label>Start <input id="captionStart" type="number" min="0" step=".1" value="0"></label>
+              <label>End <input id="captionEnd" type="number" min=".1" step=".1" value="3"></label>
+            </div>
+            <button id="addCaptionBtn" class="wide">＋ Add caption</button>
+            <button id="openTitleStyles" class="wide">＋ Title & text styles</button>
+            <div id="captionList" class="caption-list"></div>
+          </div>
+        </div>
+        <div class="mobile-section" data-mobile-section="watermark">
+          <div class="tool-group watermark-tools">
+            <h3>Watermark</h3>
+            <label for="watermarkText">Watermark text</label>
+            <input id="watermarkText" type="text" maxlength="48" placeholder="Your brand">
+            <label for="watermarkPosition">Position</label>
+            <select id="watermarkPosition">
+              <option value="bottom-right">Bottom right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="top-right">Top right</option>
+              <option value="top-left">Top left</option>
+            </select>
+            <label for="watermarkOpacity">Opacity <span id="watermarkOpacityValue">65%</span></label>
+            <input id="watermarkOpacity" type="range" min="10" max="100" value="65">
+            <label for="watermarkColor">Color</label>
+            <input id="watermarkColor" type="color" value="#ffffff">
+            <label for="watermarkSize">Size <span id="watermarkSizeValue">22px</span></label>
+            <input id="watermarkSize" type="range" min="12" max="42" value="22">
+          </div>
+        </div>
+      </aside>
+
+      <section class="editor">
+        <div class="preview-heading"><span>PREVIEW</span><span class="orientation-hint">Rotate phone for landscape</span><span id="projectStatus">Untitled project</span></div>
+        <div class="preview-wrap">
+          <div class="preview-stage" id="previewStage">
+            <img id="previewPlaceholder" class="preview-placeholder active" src="assets/preloader-mountain.jpg" alt="Mountain preview. Import a video to begin editing.">
+            <canvas id="previewCanvas" aria-label="Edited media preview"></canvas>
+            <video id="previewVideo" playsinline></video>
+            <img id="previewImage" alt="">
+            <div id="textOverlay" class="text-overlay"></div>
+            <div id="captionOverlay" class="caption-overlay"></div>
+            <div id="previewEmpty">Import a video or photo to start editing</div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="playBtn" aria-label="Play">▶</button>
+          <button id="freezeBtn" class="freeze-btn" type="button" aria-label="Freeze preview" aria-pressed="false" title="Freeze preview at the current frame">❄</button>
+          <span id="timeDisplay">00:00.0 / 00:00.0</span>
+          <label>Ratio
+            <select id="ratioSelect">
+              <option value="16/9">16:9</option><option value="9/16">9:16</option>
+              <option value="1/1">1:1</option><option value="4/5">4:5</option><option value="custom">Custom</option>
+            </select>
+          </label>
+          <details id="canvasSizeControls" class="canvas-sizing">
+            <summary title="Adjust preview frame width and height">Frame</summary>
+            <div class="canvas-size-popover">
+              <p>Preview frame size (px)</p>
+              <div class="canvas-size-pair">
+                <label for="frameWidth">Width                <input id="frameWidth" type="number" min="160" max="3840" step="1" value="1920"></label>
+                <label for="frameHeight">Height<input id="frameHeight" type="number" min="90" max="2160" step="1" value="1080"></label>
+              </div>
+              <button id="applyFrameSize" type="button" class="wide">Apply frame size</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="timeline-head">
+          <div><b>Timeline</b><small>Space play · S split · Del delete · Ctrl+Z undo</small></div>
+          <div class="timeline-actions">
+            <button id="splitBtn">Split</button><button id="deleteBtn">Delete</button>
+            <button id="zoomOut">−</button><button id="zoomIn">＋</button>
+          </div>
+        </div>
+        <div class="ruler" id="ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span></div>
+        <div id="timeline" class="timeline">
+          <div class="track-label">VIDEO</div><div id="videoTrack" class="track"><div class="track-empty">Import media, then click “Add to timeline”</div></div>
+          <div class="track-label">OVERLAY</div><div id="overlayTrack" class="track secondary-track"></div>
+          <div class="track-label">AUDIO</div><div id="audioTrack" class="track secondary-track"></div>
+        </div>
+        <div class="playhead" id="playhead"></div>
+      </section>
+
+      <aside class="inspector">
+        <h2>Inspector</h2>
+        <div id="inspectorContent" class="muted">Select a clip on the timeline to edit its settings.</div>
+      </aside>
+    </section>
+    <nav class="mobile-tabs" aria-label="Editor sections">
+      <button type="button" data-mobile-tab="editor" aria-pressed="true"><span>▶</span>Preview</button>
+      <button type="button" data-mobile-tab="media" aria-pressed="false"><span>▧</span>Media</button>
+      <button type="button" data-mobile-tab="tools" aria-pressed="false"><span>＋</span>Tools</button>
+      <button type="button" data-mobile-tab="captions" aria-pressed="false"><span>≡</span>Text</button>
+      <button type="button" data-mobile-tab="watermark" aria-pressed="false"><span>◇</span>Mark</button>
+      <button type="button" data-mobile-tab="inspector" aria-pressed="false"><span>⚙</span>Adjust</button>
+    </nav>
+    <footer>Made with ❤️ by <b>SMR Nagar</b> <span>Local browser editor · Your files stay on your device</span></footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+  <script src="editor-features.js"></script>
+</body>
+</html>
