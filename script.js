@@ -126,3 +126,30 @@ document.querySelectorAll('[data-landscape-action]').forEach(button=>button.addE
     case 'delete':$('deleteBtn').click();break;
   }
 }));
+
+const landscapeModeBtn=$('landscapeModeBtn');
+landscapeModeBtn.onclick=async()=>{
+  const message=$('landscapeMessage');
+  landscapeModeBtn.disabled=true;
+  landscapeModeBtn.textContent='Switching to landscape...';
+  try{
+    if(!document.fullscreenElement){
+      if(typeof document.documentElement.requestFullscreen!=='function')throw new Error('Fullscreen is unavailable');
+      await document.documentElement.requestFullscreen();
+    }
+    const orientation=window.screen&&window.screen.orientation;
+    if(!orientation||typeof orientation.lock!=='function')throw new Error('Orientation lock is unavailable');
+    await orientation.lock('landscape');
+  }catch{
+    let fullscreenExitFailed=false;
+    if(document.fullscreenElement&&typeof document.exitFullscreen==='function'){
+      try{await document.exitFullscreen()}catch{fullscreenExitFailed=true}
+    }
+    message.textContent=fullscreenExitFailed
+      ?'This browser could not switch orientation or exit fullscreen. Rotate your phone sideways to continue.'
+      :'This browser could not switch orientation automatically. Rotate your phone sideways; the editor will open in landscape.';
+    message.classList.add('landscape-error');
+    landscapeModeBtn.textContent='Try landscape mode again';
+    landscapeModeBtn.disabled=false;
+  }
+};

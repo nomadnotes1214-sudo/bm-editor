@@ -266,3 +266,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .workspace .editor .transport{padding:0}
   .workspace .editor .transport button{width:26px;height:24px}
 }
+
+.landscape-prompt{display:none}
+@media(max-width:760px) and (orientation:portrait){
+  #app,#preloader{display:none!important}
+  .landscape-prompt{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 30%,#25203e,#090b12 65%);text-align:center}
+  .landscape-prompt-card{width:min(100%,360px);padding:28px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(17,21,33,.94);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .landscape-prompt-mark{margin:0 auto 15px;color:var(--cyan);font-size:38px;line-height:1}
+  .landscape-prompt-brand{margin:0;color:var(--text);font-size:16px;font-weight:800;letter-spacing:1px}
+  .landscape-prompt-brand span{color:var(--pink)}
+  .landscape-prompt h1{margin:18px 0 8px;font-size:21px}
+  .landscape-prompt-card>p:not(.landscape-prompt-brand){margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  #landscapeModeBtn{margin-top:22px;padding:12px 18px;font-size:14px}
+  #landscapeMessage.landscape-error{color:#ffd2dd}
+}
