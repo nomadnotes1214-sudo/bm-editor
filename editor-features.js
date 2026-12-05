@@ -28,7 +28,7 @@
     script: '"Brush Script MT", cursive'
   };
   function defaultCanvasSize() {
-    const preset = window.matchMedia('(max-width:760px) and (orientation:portrait), (max-height:650px) and (orientation:landscape)').matches
+    const preset = window.matchMedia('(max-width:760px) and (orientation:portrait)').matches
       ? canvasPresets['9/16'] : canvasPresets['16/9'];
     return { ...preset };
   }
